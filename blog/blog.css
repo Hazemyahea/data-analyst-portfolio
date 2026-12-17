@@ -1,0 +1,54 @@
+:root {
+  --ink: #16323a;
+  --teal: #0f766e;
+  --muted: #5b6b70;
+  --line: #e3e9ea;
+  --bg: #fbfdfc;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.card { max-width: 720px; margin: 40px auto; padding: 0 24px 64px; }
+.nav { display: flex; gap: 18px; font-size: 14px; margin-bottom: 28px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--teal); }
+header .fact { color: var(--teal); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+header h1 { font-size: 34px; margin: 8px 0 12px; }
+header p.intro { font-size: 17px; color: var(--muted); }
+section { margin-top: 36px; }
+section h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+a { color: var(--teal); }
+
+/* Post list */
+.post { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.post:last-of-type { border-bottom: none; }
+.post .date { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.post .post-title { font-size: 19px; font-weight: 600; margin: 2px 0 4px; }
+.post:hover .post-title { color: var(--teal); }
+.post .summary { color: var(--muted); font-size: 15px; }
+.empty { color: var(--muted); font-size: 15px; padding: 12px 0; }
+
+/* Single post */
+.post-meta { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+article { margin-top: 8px; font-size: 17px; }
+article p { margin: 16px 0; }
+article h2 { font-size: 21px; margin: 32px 0 8px; }
+article ul, article ol { margin: 16px 0 16px 22px; }
+article li { margin: 6px 0; }
+article code { background: #eef7f5; padding: 1px 5px; border-radius: 4px; font-size: 15px; }
+article pre { background: #eef7f5; border-left: 3px solid var(--teal); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 16px 0; }
+article pre code { background: none; padding: 0; }
+article blockquote { border-left: 3px solid var(--line); padding-left: 14px; color: var(--muted); margin: 16px 0; }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
