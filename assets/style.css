@@ -426,6 +426,27 @@ p { margin: 0; }
 .back:hover { color: var(--accent); }
 .article .back { margin-top: 44px; }
 
+/* ---------- article figures ---------- */
+.article-body figure { margin: 34px 0; }
+.article-body .fig-svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.article-body .fig-svg text { font-family: var(--sans); }
+.article-body .fig-svg .mono { font-family: var(--mono); }
+.article-body figcaption {
+  max-width: 480px;
+  margin: 12px auto 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.article-body figcaption .tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 8px;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 40px; }
@@ -450,6 +471,8 @@ p { margin: 0; }
   .article-body { margin-top: 26px; }
   .article-body p { font-size: 17px; }
   .article-body pre { padding: 16px; margin: 22px -4px; }
+  .article-body figure { margin: 28px -12px; }
+  .article-body figcaption { padding: 0 12px; }
   .note { display: block; }
   .note strong { display: block; margin-bottom: 4px; }
   .site-footer { padding: 26px 0 40px; }
