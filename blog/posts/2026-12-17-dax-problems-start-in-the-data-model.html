@@ -39,9 +39,121 @@
         <p>The measure was rarely the problem. The model was.</p>
         <p>Most of the reports I build have one fact table and a few dimension tables around it. The fact table holds the rows: every sale, every call, every ticket, with keys pointing at the things that describe it. The dimension tables hold the descriptions: date, product, branch, agent. Each dimension connects to the fact table on one key, and filters flow one way, from the dimension down to the fact.</p>
         <p>That shape is called a star schema, and it is not a style preference. It is what lets DAX behave predictably. When I put a slicer on Product[Category], the filter travels down the relationship into the fact table, and every measure on the page respects it without me writing anything.</p>
+
+        <figure>
+          <svg class="fig-svg" viewBox="0 0 360 520" role="img" aria-labelledby="fig-star-t" xmlns="http://www.w3.org/2000/svg">
+                <title id="fig-star-t">Star schema. FactSales sits in the middle and joins one-to-many to four dimension tables: DimDate, DimProduct, DimBranch and DimAgent. Each dimension holds one row per value and carries the descriptions, the fact table holds one row per sale and carries the keys and the amount.</title>
+                <rect x="0.5" y="0.5" width="359" height="519" rx="14" fill="#fffdfa" stroke="#e7e2d8"/>
+        
+                <g fill="none" stroke="#6b716e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M90,82 L90,112 L140,112 L140,142"/>
+                  <path d="M84,92 L96,92"/>
+                  <path d="M140,142 L133,150 M140,142 L140,150 M140,142 L147,150"/>
+                  <path d="M270,82 L270,112 L220,112 L220,142"/>
+                  <path d="M264,92 L276,92"/>
+                  <path d="M220,142 L213,150 M220,142 L220,150 M220,142 L227,150"/>
+                  <path d="M90,402 L90,364 L140,364 L140,334"/>
+                  <path d="M84,392 L96,392"/>
+                  <path d="M140,334 L133,326 M140,334 L140,326 M140,334 L147,326"/>
+                  <path d="M270,402 L270,364 L220,364 L220,334"/>
+                  <path d="M264,392 L276,392"/>
+                  <path d="M220,334 L213,326 M220,334 L220,326 M220,334 L227,326"/>
+                </g>
+        
+                <g>
+                  <rect x="10" y="8" width="160" height="74" rx="10" fill="#faf8f4" stroke="#d6d0c3"/>
+                  <text x="90" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#14181a">DimDate</text>
+                  <text x="90" y="55" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Year</text>
+                  <text x="90" y="71" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Month</text>
+        
+                  <rect x="190" y="8" width="160" height="74" rx="10" fill="#faf8f4" stroke="#d6d0c3"/>
+                  <text x="270" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#14181a">DimProduct</text>
+                  <text x="270" y="55" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Category</text>
+                  <text x="270" y="71" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Subcategory</text>
+        
+                  <rect x="10" y="402" width="160" height="74" rx="10" fill="#faf8f4" stroke="#d6d0c3"/>
+                  <text x="90" y="428" text-anchor="middle" font-size="16" font-weight="600" fill="#14181a">DimBranch</text>
+                  <text x="90" y="449" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Region</text>
+                  <text x="90" y="465" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Branch</text>
+        
+                  <rect x="190" y="402" width="160" height="74" rx="10" fill="#faf8f4" stroke="#d6d0c3"/>
+                  <text x="270" y="428" text-anchor="middle" font-size="16" font-weight="600" fill="#14181a">DimAgent</text>
+                  <text x="270" y="449" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Agent</text>
+                  <text x="270" y="465" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">Team</text>
+                </g>
+        
+                <g>
+                  <rect x="85" y="150" width="190" height="176" rx="12" fill="#edf3ef" stroke="#2f6f61" stroke-width="1.5"/>
+                  <text x="180" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#14181a">FactSales</text>
+                  <text x="180" y="197" text-anchor="middle" font-size="11.5" fill="#23574b" class="mono">one row per sale</text>
+                  <line x1="101" y1="210" x2="259" y2="210" stroke="#c9d8d1" stroke-width="1"/>
+                  <text x="180" y="232" text-anchor="middle" font-size="12.5" fill="#39403f" class="mono">DateKey</text>
+                  <text x="180" y="252" text-anchor="middle" font-size="12.5" fill="#39403f" class="mono">ProductKey</text>
+                  <text x="180" y="272" text-anchor="middle" font-size="12.5" fill="#39403f" class="mono">BranchKey</text>
+                  <text x="180" y="292" text-anchor="middle" font-size="12.5" fill="#39403f" class="mono">AgentKey</text>
+                  <text x="180" y="312" text-anchor="middle" font-size="12.5" fill="#39403f" class="mono">Amount</text>
+                </g>
+        
+                <g stroke="#6b716e" stroke-width="1.5" stroke-linecap="round" fill="none">
+                  <path d="M44,502 L74,502"/><path d="M59,495 L59,509"/>
+                  <path d="M210,502 L234,502"/><path d="M234,502 L246,494 M234,502 L246,502 M234,502 L246,510"/>
+                </g>
+                <text x="84" y="506" font-size="11" fill="#6b716e" class="mono">one</text>
+                <text x="254" y="506" font-size="11" fill="#6b716e" class="mono">many</text>
+        </svg>
+          <figcaption><span class="tag">Fig 1</span>Four dimensions, one fact table, each joined on a single key. The crow's foot marks the many side, so a filter on Product[Category] travels down into the rows.</figcaption>
+        </figure>
         <p>The trouble starts when a description lives in the fact table instead of a dimension. Category, region, customer segment, whatever it is. Now the filter does not exist in a table DAX can reach cleanly, so I write it by hand:</p>
 
         <pre><code>Sales Bikes := CALCULATE ( [Sales], FactSales[Category] = "Bikes" )</code></pre>
+
+        <figure>
+          <svg class="fig-svg" viewBox="0 0 360 500" role="img" aria-labelledby="fig-flat-t" xmlns="http://www.w3.org/2000/svg">
+                <title id="fig-flat-t">The same data with Category stored inside FactSales. There is no DimProduct table, so no relationship can carry a category filter. The filter is written by hand inside the measure as CALCULATE ( [Sales], FactSales[Category] = "Bikes" ).</title>
+                <rect x="0.5" y="0.5" width="359" height="499" rx="14" fill="#fffdfa" stroke="#e7e2d8"/>
+        
+                <rect x="95" y="16" width="170" height="62" rx="10" fill="#faf8f4" stroke="#d6d0c3" stroke-dasharray="5 5"/>
+                <text x="180" y="42" text-anchor="middle" font-size="15.5" font-weight="600" fill="#6b716e">DimProduct</text>
+                <text x="180" y="62" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">not in the model</text>
+        
+                <g stroke="#c8c2b5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5" fill="none">
+                  <path d="M180,78 L180,96"/>
+                  <path d="M180,120 L180,138"/>
+                </g>
+                <g stroke="#8d938f" stroke-width="1.7" stroke-linecap="round">
+                  <path d="M174,101 L186,113"/>
+                  <path d="M186,101 L174,113"/>
+                </g>
+        
+                <rect x="85" y="150" width="190" height="200" rx="12" fill="#fffdfa" stroke="#d6d0c3"/>
+                <text x="180" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#14181a">FactSales</text>
+                <text x="180" y="197" text-anchor="middle" font-size="11.5" fill="#6b716e" class="mono">one row per sale</text>
+                <line x1="101" y1="210" x2="259" y2="210" stroke="#e7e2d8"/>
+        
+                <g font-size="12.5" class="mono" text-anchor="middle">
+                  <text x="180" y="232" fill="#39403f">DateKey</text>
+                  <text x="180" y="254" fill="#39403f">BranchKey</text>
+                  <text x="180" y="276" fill="#39403f">AgentKey</text>
+                  <text x="180" y="336" fill="#39403f">Amount</text>
+                </g>
+                <rect x="96" y="288" width="168" height="26" rx="6" fill="#edf3ef"/>
+                <rect x="96" y="288" width="3" height="26" rx="1.5" fill="#2f6f61"/>
+                <text x="180" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#23574b" class="mono">Category</text>
+        
+                <g fill="none" stroke="#6b716e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M180,350 L180,374"/>
+                  <path d="M174,368 L180,374 L186,368"/>
+                </g>
+                <text x="180" y="394" text-anchor="middle" font-size="12" fill="#6b716e" class="mono">so the filter is written by hand</text>
+        
+                <rect x="50" y="410" width="260" height="76" rx="12" fill="#14181a"/>
+                <g font-size="12" class="mono" fill="#e8efec">
+                  <text x="68" y="436">CALCULATE ( [Sales],</text>
+                  <text x="68" y="458"><tspan fill="#9fd3c4">FactSales[Category]</tspan> = "Bikes" )</text>
+                </g>
+        </svg>
+          <figcaption><span class="tag">Fig 2</span>Category stored in the fact table has no dimension above it, so the filter has to be written into the measure instead of arriving from a slicer.</figcaption>
+        </figure>
 
         <p>That works until it does not. It breaks when someone adds a category, or asks for category crossed with branch, or wants the same page sliced by year. The filter is hardcoded into the measure instead of coming from the model, so every new question needs a new measure. And because it filters over the fact table, it scans rows instead of a small dimension table, so it is slower as well.</p>
         <p>The same thing happens with a dimension inside a dimension. Category stored in the Product table, subcategory in a second table hanging off the first. DAX can handle that, but now I am using CROSSFILTER and USERELATIONSHIP to make filters travel the way I expected, and each one is a small place for a bug to hide.</p>
