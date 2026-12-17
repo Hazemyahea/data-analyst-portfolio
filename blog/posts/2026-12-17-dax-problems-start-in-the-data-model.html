@@ -103,7 +103,9 @@
         </svg>
           <figcaption><span class="tag">Fig 1</span>Four dimensions, one fact table, each joined on a single key. The crow's foot marks the many side, so a filter on Product[Category] travels down into the rows.</figcaption>
         </figure>
-        <p>The trouble starts when a description lives in the fact table instead of a dimension. Category, region, customer segment, whatever it is. Now the filter does not exist in a table DAX can reach cleanly, so I write it by hand:</p>
+        <p>The trouble starts when a description lives in the fact table instead of a dimension. DAX can still filter on it: put a slicer on FactSales[Category] and it works. The cost is what you cannot do with it. A category column in the fact table has no table of its own, so there is nothing to drive a category list, nothing to hang a category target on, and nothing to add a new category to without touching the sales rows.</p>
+
+        <p>The other symptom is measures that hardcode the value:</p>
 
         <pre><code>Sales Bikes := CALCULATE ( [Sales], FactSales[Category] = "Bikes" )</code></pre>
 
@@ -152,11 +154,11 @@
                   <text x="68" y="458"><tspan fill="#9fd3c4">FactSales[Category]</tspan> = "Bikes" )</text>
                 </g>
         </svg>
-          <figcaption><span class="tag">Fig 2</span>Category stored in the fact table has no dimension above it, so the filter has to be written into the measure instead of arriving from a slicer.</figcaption>
+          <figcaption><span class="tag">Fig 2</span>Category stored in the fact table has no table of its own, so every category needs its own hardcoded measure.</figcaption>
         </figure>
 
-        <p>That works until it does not. It breaks when someone adds a category, or asks for category crossed with branch, or wants the same page sliced by year. The filter is hardcoded into the measure instead of coming from the model, so every new question needs a new measure. And because it filters over the fact table, it scans rows instead of a small dimension table, so it is slower as well.</p>
-        <p>The same thing happens with a dimension inside a dimension. Category stored in the Product table, subcategory in a second table hanging off the first. DAX can handle that, but now I am using CROSSFILTER and USERELATIONSHIP to make filters travel the way I expected, and each one is a small place for a bug to hide.</p>
+        <p>Each one works. The cost is that every new category needs a new measure, and the filter sits as a literal inside the code instead of being something a user can pick from a slicer. Filtering on a column inside the fact table also scans rows, where filtering a dimension scans a few hundred.</p>
+        <p>A snowflake, with subcategory in a second table hanging off Product, is a supported model, and filters travel through it as long as each relationship points the right way. What it costs is an extra hop and one more table to keep clean, which is why I flatten small lookup tables into one dimension when I can. CROSSFILTER and USERELATIONSHIP are for the cases the model genuinely cannot express: a filter that has to travel both ways, or two relationships between the same pair of tables.</p>
         <p>So before writing the next measure, I do one check. I write the question in plain words, list every filter the answer needs, then look at which table each filter lives in. If a filter has no dimension to live in, the missing piece is the model, not the DAX. Fix the model and the measure goes back to one or two lines, and the next question I get asked is a slicer instead of a rewrite.</p>
         <p>Models are harder to change than measures. I would still rather spend an hour on the model than a week on measures that keep almost working.</p>
       </div>
