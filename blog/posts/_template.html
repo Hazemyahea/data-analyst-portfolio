@@ -11,33 +11,58 @@
   GitHub Pages serves these files as they are: no build step, just commit and push.
 -->
 <title>Post title — Hazem Yahea</title>
-<link rel="stylesheet" href="../blog.css">
+<meta name="description" content="One-line summary of the post.">
+<meta name="theme-color" content="#faf8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-<div class="card">
-  <nav class="nav">
-    <a href="../../index.html">Portfolio</a>
-    <a href="../index.html">Blog</a>
-  </nav>
 
-  <header>
-    <div class="post-meta">17 Dec 2026</div>
-    <h1>Post title</h1>
-    <p class="intro">One-line summary of the post.</p>
-  </header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>Hazem Yahea</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#about" class="hide-sm">About</a>
+      <a href="../index.html">Blog</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <article>
-    <p>Opening paragraph. Keep it plain and start with the thing you actually noticed.</p>
+<main id="main">
+  <div class="wrap narrow">
+    <article class="article">
+      <header class="article-head">
+        <p class="date">17 Dec 2026</p>
+        <h1>Post title</h1>
+        <p class="lede">One-line summary of the post.</p>
+      </header>
 
-    <h2>A subhead</h2>
-    <p>Body paragraph. Use <code>code</code> for measure names and table names.</p>
+      <div class="article-body">
+        <p>Opening paragraph. Keep it plain and start with the thing you actually noticed.</p>
 
-    <pre><code>Measure := CALCULATE ( [Sales], 'Product'[Category] = "Bikes" )</code></pre>
+        <h2>A subhead</h2>
+        <p>Body paragraph. Use <code>code</code> for measure names and table names.</p>
 
-    <p>Closing paragraph.</p>
-  </article>
+        <pre><code>Measure := CALCULATE ( [Sales], 'Product'[Category] = "Bikes" )</code></pre>
 
-  <footer>Written by Hazem Yahea. <a href="../index.html">More posts</a>.</footer>
-</div>
+        <p>Closing paragraph.</p>
+      </div>
+
+      <a class="back" href="../index.html"><span aria-hidden="true">&#8592;</span> All posts</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>Written by Hazem Yahea.</span>
+    <span><a href="../index.html">More posts</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
