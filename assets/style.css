@@ -447,6 +447,73 @@ p { margin: 0; }
   margin-right: 8px;
 }
 
+/* ---------- share row (post pages) ---------- */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.share-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.share-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.share-link:hover,
+.share-link:focus-visible {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+.share-link svg { width: 14px; height: 14px; display: block; flex: none; }
+.share-icon { padding: 5px 6px; }
+.share-copy { cursor: pointer; }
+.share-copy.is-copied {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+.share-fallback {
+  flex: 1 1 100%;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 40px; }
@@ -473,6 +540,7 @@ p { margin: 0; }
   .article-body pre { padding: 16px; margin: 22px -4px; }
   .article-body figure { margin: 28px -12px; }
   .article-body figcaption { padding: 0 12px; }
+  .share { margin-top: 32px; gap: 8px 12px; }
   .note { display: block; }
   .note strong { display: block; margin-bottom: 4px; }
   .site-footer { padding: 26px 0 40px; }
