@@ -61,11 +61,19 @@
   }
   .callout strong { display: block; margin-bottom: 2px; }
   a { color: var(--teal); }
+  .nav { display: flex; gap: 18px; font-size: 14px; margin-bottom: 28px; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--teal); }
   footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="card">
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="blog/">Blog</a>
+  </nav>
+
   <header>
     <div class="fact">Data analysis</div>
     <h1>Hazem Yahea</h1>
@@ -100,6 +108,15 @@
     </div>
     <p style="margin-top:12px"><a href="https://github.com/Hazemyahea/netflix-churn-dashboard">View the Netflix churn dashboard on GitHub</a></p>
     <div class="callout"><strong>More coming</strong>New analysis projects land here as the DAX and Power Pivot course wraps up.</div>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <div class="row">
+      <div class="name">Blog</div>
+      <div class="detail">Notes on DAX, data modeling, and the work that happens before the chart.</div>
+    </div>
+    <p style="margin-top:12px"><a href="blog/">Read the blog</a></p>
   </section>
 
   <section>
