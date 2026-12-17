@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Most DAX problems start in the data model — Hazem Yahea</title>
+<meta name="description" content="Why a wrong measure is usually a table that is in the wrong place.">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<div class="card">
+  <nav class="nav">
+    <a href="../../index.html">Portfolio</a>
+    <a href="../index.html">Blog</a>
+  </nav>
+
+  <header>
+    <div class="post-meta">17 Dec 2026</div>
+    <h1>Most DAX problems start in the data model</h1>
+    <p class="intro">Why a wrong measure is usually a table that is in the wrong place.</p>
+  </header>
+
+  <article>
+    <p>I keep seeing the same pattern in DAX. A measure comes back with the wrong number, so someone adds a filter to it. Still wrong, so they add another. Two hours later there is a seven-line measure with CALCULATE inside CALCULATE, and the original question was something simple like sales per branch.</p>
+    <p>The measure was rarely the problem. The model was.</p>
+    <p>Most of the reports I build have one fact table and a few dimension tables around it. The fact table holds the rows: every sale, every call, every ticket, with keys pointing at the things that describe it. The dimension tables hold the descriptions: date, product, branch, agent. Each dimension connects to the fact table on one key, and filters flow one way, from the dimension down to the fact.</p>
+    <p>That shape is called a star schema, and it is not a style preference. It is what lets DAX behave predictably. When I put a slicer on Product[Category], the filter travels down the relationship into the fact table, and every measure on the page respects it without me writing anything.</p>
+    <p>The trouble starts when a description lives in the fact table instead of a dimension. Category, region, customer segment, whatever it is. Now the filter does not exist in a table DAX can reach cleanly, so I write it by hand:</p>
+
+    <pre><code>Sales Bikes := CALCULATE ( [Sales], FactSales[Category] = &quot;Bikes&quot; )</code></pre>
+
+    <p>That works until it does not. It breaks when someone adds a category, or asks for category crossed with branch, or wants the same page sliced by year. The filter is hardcoded into the measure instead of coming from the model, so every new question needs a new measure. And because it filters over the fact table, it scans rows instead of a small dimension table, so it is slower as well.</p>
+    <p>The same thing happens with a dimension inside a dimension. Category stored in the Product table, subcategory in a second table hanging off the first. DAX can handle that, but now I am using CROSSFILTER and USERELATIONSHIP to make filters travel the way I expected, and each one is a small place for a bug to hide.</p>
+    <p>So before writing the next measure, I do one check. I write the question in plain words, list every filter the answer needs, then look at which table each filter lives in. If a filter has no dimension to live in, the missing piece is the model, not the DAX. Fix the model and the measure goes back to one or two lines, and the next question I get asked is a slicer instead of a rewrite.</p>
+    <p>Models are harder to change than measures. I would still rather spend an hour on the model than a week on measures that keep almost working.</p>
+  </article>
+
+  <footer>Written by Hazem Yahea. <a href="../index.html">More posts</a>.</footer>
+</div>
+</body>
+</html>
