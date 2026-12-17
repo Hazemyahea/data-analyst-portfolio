@@ -7,11 +7,33 @@
   Post template. This file is not published as a post.
   1. Copy it to posts/YYYY-MM-DD-short-title.html and edit the copy.
   2. Fill in the title, date, summary and body.
-  3. Add a link to it in blog/index.html, newest first.
+  3. Fill in the share tags: canonical link, og:url, og:image, twitter:image,
+     article:published_time. The share image is a 1200x630 PNG in ../../assets/.
+  4. Add a link to it in blog/index.html, newest first.
   GitHub Pages serves these files as they are: no build step, just commit and push.
 -->
 <title>Post title — Hazem Yahea</title>
 <meta name="description" content="One-line summary of the post.">
+<!-- Share tags. Change all five: the canonical URL, og:url, the two image URLs,
+     the published time. The image is a 1200x630 PNG kept in ../../assets/. -->
+<link rel="canonical" href="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/YYYY-MM-DD-short-title.html">
+<meta property="og:site_name" content="Hazem Yahea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Post title">
+<meta property="og:description" content="One-line summary of the post.">
+<meta property="og:url" content="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/YYYY-MM-DD-short-title.html">
+<meta property="og:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-YYYY-MM-DD-short-title.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Post title, by Hazem Yahea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Post title">
+<meta name="twitter:description" content="One-line summary of the post.">
+<meta name="twitter:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-YYYY-MM-DD-short-title.png">
+<meta name="twitter:image:alt" content="Share card: Post title, by Hazem Yahea">
+<meta property="article:published_time" content="2026-01-01T00:00:00+02:00">
+<meta property="article:author" content="Hazem Yahea">
 <meta name="theme-color" content="#faf8f4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
