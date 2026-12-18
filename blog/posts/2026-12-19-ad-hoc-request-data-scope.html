@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An ad-hoc request stays vague until you fix the data scope — Hazem Yahea</title>
+<meta name="description" content="Why a request for the SL on a given day is not a question yet, and the four decisions to settle before the query starts.">
+<link rel="canonical" href="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-19-ad-hoc-request-data-scope.html">
+<meta property="og:site_name" content="Hazem Yahea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An ad-hoc request stays vague until you fix the data scope">
+<meta property="og:description" content="Why a request for the SL on a given day is not a question yet, and the four decisions to settle before the query starts.">
+<meta property="og:url" content="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-19-ad-hoc-request-data-scope.html">
+<meta property="og:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-2026-12-19-ad-hoc-request-data-scope.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Share card: An ad-hoc request stays vague until you fix the data scope, by Hazem Yahea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An ad-hoc request stays vague until you fix the data scope">
+<meta name="twitter:description" content="Why a request for the SL on a given day is not a question yet, and the four decisions to settle before the query starts.">
+<meta name="twitter:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-2026-12-19-ad-hoc-request-data-scope.png">
+<meta name="twitter:image:alt" content="Share card: An ad-hoc request stays vague until you fix the data scope, by Hazem Yahea">
+<meta property="article:published_time" content="2026-12-19T00:47:00+02:00">
+<meta property="article:author" content="Hazem Yahea">
+<meta name="theme-color" content="#faf8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>Hazem Yahea</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#about" class="hide-sm">About</a>
+      <a href="../index.html">Blog</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap narrow">
+    <article class="article">
+      <header class="article-head">
+        <p class="date">19 Dec 2026</p>
+        <h1>An ad-hoc request stays vague until you fix the data scope</h1>
+        <p class="lede">Why a request for the SL on a given day is not a question yet, and the four decisions to settle before the query starts.</p>
+      </header>
+
+      <div class="article-body">
+        <p>A message arrives: "Can you pull the SL for the 12th?" It reads like a task. It is not one yet. Nothing in that sentence says which rows to count, and two analysts can answer it with two different numbers that are both right by their own definition.</p>
+        <p>That is the normal shape of an ad-hoc request from a stakeholder. They know something looks off and they want it explained. They do not arrive with a population, a time window, a definition and an output format, and asking them to supply all four before you start is not how the conversation goes. What works is the other direction: you propose the scope, they correct it.</p>
+
+        <h2>What "the SL for the 12th" leaves open</h2>
+        <p>Take the sentence apart and the missing decisions are concrete:</p>
+        <ul>
+          <li><strong>Rows.</strong> Every queue in the line of business, or only the queue they own? A service level for the whole line is a weighted average of very different queues, and it can sit at target while the queue they care about is failing.</li>
+          <li><strong>Window.</strong> Calendar day 00:00 to 23:59 in which timezone, or the business day that crosses midnight? A night shift's calls land on two dates.</li>
+          <li><strong>Measure.</strong> Calls answered within the threshold divided by calls offered, or by calls answered? Is the threshold 20 seconds or 30? Do abandoned calls stay in the denominator? Two reasonable choices move the number by several points.</li>
+          <li><strong>Output.</strong> One number for the day, or a table by queue, or by interval so they can see where it fell?</li>
+        </ul>
+
+        <figure>
+          <svg class="fig-svg" viewBox="0 0 360 420" role="img" aria-labelledby="fig-scope-t" xmlns="http://www.w3.org/2000/svg">
+            <title id="fig-scope-t">The request "Can you pull the SL for the 12th?" names two things: the metric and the day. Four decisions are still open underneath it: rows (every queue or only theirs), window (calendar day or the night shift), measure (answered over offered, at 20 or 30 seconds) and output (one number or a table by queue).</title>
+            <rect x="0.5" y="0.5" width="359" height="419" rx="14" fill="#fffdfa" stroke="#e7e2d8"/>
+
+            <text x="26" y="32" font-size="10" fill="#6b716e" class="mono" style="letter-spacing:1.4px">THE REQUEST</text>
+
+            <rect x="24" y="44" width="312" height="104" rx="12" fill="#faf8f4" stroke="#d6d0c3"/>
+            <rect x="24" y="44" width="4" height="104" rx="2" fill="#2f6f61"/>
+            <text x="46" y="80" font-size="15.5" font-weight="600" fill="#14181a">Can you pull the <tspan fill="#23574b">SL</tspan></text>
+            <text x="46" y="104" font-size="15.5" font-weight="600" fill="#14181a">for the <tspan fill="#23574b">12th</tspan>?</text>
+            <text x="46" y="132" font-size="10" fill="#6b716e" class="mono">two things named, four decisions open</text>
+
+            <g>
+              <text x="78" y="182" font-size="9.5" fill="#2f6f61" class="mono" style="letter-spacing:1.4px">ROWS</text>
+              <text x="78" y="202" font-size="12" fill="#39403f">every queue, or only theirs?</text>
+              <rect x="40" y="176" width="22" height="5" rx="2.5" fill="#edf3ef" stroke="#2f6f61" stroke-width="1.1"/>
+              <rect x="40" y="184" width="15" height="5" rx="2.5" fill="#edf3ef" stroke="#2f6f61" stroke-width="1.1"/>
+              <rect x="40" y="192" width="22" height="5" rx="2.5" fill="#edf3ef" stroke="#2f6f61" stroke-width="1.1"/>
+              <line x1="40" y1="220" x2="320" y2="220" stroke="#eee9df" stroke-width="1"/>
+            </g>
+
+            <g>
+              <text x="78" y="246" font-size="9.5" fill="#2f6f61" class="mono" style="letter-spacing:1.4px">WINDOW</text>
+              <text x="78" y="266" font-size="12" fill="#39403f">calendar day, or the night shift?</text>
+              <circle cx="52" cy="250" r="10" fill="none" stroke="#2f6f61" stroke-width="1.4"/>
+              <line x1="52" y1="250" x2="52" y2="243" stroke="#2f6f61" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="52" y1="250" x2="57" y2="252" stroke="#2f6f61" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="52" cy="250" r="1.5" fill="#2f6f61"/>
+              <line x1="40" y1="284" x2="320" y2="284" stroke="#eee9df" stroke-width="1"/>
+            </g>
+
+            <g>
+              <text x="78" y="310" font-size="9.5" fill="#2f6f61" class="mono" style="letter-spacing:1.4px">MEASURE</text>
+              <text x="78" y="330" font-size="12" fill="#39403f">answered over offered, at 20s or 30s?</text>
+              <path d="M42,322 A10,10 0 0 1 62,322" fill="none" stroke="#2f6f61" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="52" y1="322" x2="46" y2="315" stroke="#2f6f61" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="52" cy="322" r="1.6" fill="#2f6f61"/>
+              <line x1="40" y1="348" x2="320" y2="348" stroke="#eee9df" stroke-width="1"/>
+            </g>
+
+            <g>
+              <text x="78" y="374" font-size="9.5" fill="#2f6f61" class="mono" style="letter-spacing:1.4px">OUTPUT</text>
+              <text x="78" y="394" font-size="12" fill="#39403f">one number, or a table by queue?</text>
+              <rect x="40" y="369" width="22" height="18" rx="2.5" fill="none" stroke="#2f6f61" stroke-width="1.4"/>
+              <line x1="40" y1="376" x2="62" y2="376" stroke="#2f6f61" stroke-width="1.1"/>
+              <line x1="49" y1="376" x2="49" y2="387" stroke="#2f6f61" stroke-width="1.1"/>
+              <line x1="56" y1="376" x2="56" y2="387" stroke="#2f6f61" stroke-width="1.1"/>
+            </g>
+          </svg>
+          <figcaption><span class="tag">Fig 1</span>One sentence, four decisions. The first and third change the number itself, the second changes which rows exist, and the fourth changes the size of the job.</figcaption>
+        </figure>
+
+        <h2>The same request, two correct answers</h2>
+        <p>Here is what makes the extra message worth it. Suppose the fixed voice queue ran at 64% that day and the rest of the line ran at 81%. The request has two answers, and neither is a mistake:</p>
+
+        <figure>
+          <svg class="fig-svg" viewBox="0 0 360 340" role="img" aria-labelledby="fig-two-t" xmlns="http://www.w3.org/2000/svg">
+            <title id="fig-two-t">Two bars on the same 0 to 100 percent scale. All queues reach 78 percent; the fixed voice queue alone reaches 64 percent. The gap between them is 14 points, and it is the rows that differ, not the query.</title>
+            <rect x="0.5" y="0.5" width="359" height="339" rx="14" fill="#fffdfa" stroke="#e7e2d8"/>
+
+            <text x="26" y="32" font-size="10" fill="#6b716e" class="mono" style="letter-spacing:1.4px">SAME REQUEST, TWO NUMBERS</text>
+
+            <text x="44" y="64" font-size="9.5" fill="#6b716e" class="mono" style="letter-spacing:1.2px">ALL QUEUES</text>
+            <rect x="44" y="70" width="212" height="26" rx="6" fill="#d7e4dd" stroke="#b9cdc5" stroke-width="1"/>
+            <text x="264" y="89" font-size="15" font-weight="600" fill="#14181a">78%</text>
+
+            <text x="44" y="120" font-size="9.5" fill="#2f6f61" class="mono" style="letter-spacing:1.2px">FIXED VOICE Q ONLY</text>
+            <rect x="44" y="126" width="174" height="26" rx="6" fill="#2f6f61"/>
+            <text x="226" y="145" font-size="15" font-weight="600" fill="#23574b">64%</text>
+
+            <line x1="44" y1="170" x2="316" y2="170" stroke="#d6d0c3" stroke-width="1"/>
+            <g stroke="#d6d0c3" stroke-width="1">
+              <line x1="44" y1="165" x2="44" y2="170"/>
+              <line x1="112" y1="165" x2="112" y2="170"/>
+              <line x1="180" y1="165" x2="180" y2="170"/>
+              <line x1="248" y1="165" x2="248" y2="170"/>
+              <line x1="316" y1="165" x2="316" y2="170"/>
+            </g>
+            <g font-size="9" fill="#8d938f" class="mono" text-anchor="middle">
+              <text x="44" y="184">0</text>
+              <text x="112" y="184">25</text>
+              <text x="180" y="184">50</text>
+              <text x="248" y="184">75</text>
+              <text x="316" y="184">100</text>
+            </g>
+
+            <g stroke="#c8c2b5" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="218" y1="154" x2="218" y2="177"/>
+              <line x1="256" y1="154" x2="256" y2="177"/>
+            </g>
+
+            <g stroke="#23574b" stroke-width="1.2" stroke-linecap="round">
+              <line x1="218" y1="200" x2="256" y2="200"/>
+              <line x1="218" y1="196" x2="218" y2="204"/>
+              <line x1="256" y1="196" x2="256" y2="204"/>
+            </g>
+            <text x="237" y="222" font-size="10" fill="#23574b" text-anchor="middle" class="mono">14 points</text>
+
+            <text x="26" y="262" font-size="12.5" fill="#39403f">Both are the SL for the 12th.</text>
+            <text x="26" y="282" font-size="12.5" fill="#39403f">Only one answers the question they had.</text>
+            <text x="26" y="312" font-size="10" fill="#2f6f61" class="mono">the difference is the rows, not the query</text>
+          </svg>
+          <figcaption><span class="tag">Fig 2</span>Illustrative percentages: the all-queues number is not wrong. It is an answer to a different question, and it looks finished, which is the expensive kind of wrong.</figcaption>
+        </figure>
+
+        <p style="color:#a5321f;font-weight:700">The two percentages are made up for this example. They do not come from any company's data.</p>
+
+        <p>If you build the all-queues number and they wanted their queue, nobody catches it from the query. The SQL ran, the number is real, the chart is correct. It just describes a different population.</p>
+
+        <h2>Write the scope back in four lines</h2>
+        <p>Before the query, I send the scope back in the same channel the request came in, short enough that a busy person reads it:</p>
+
+        <pre><code>SL for 12 Dec, to confirm before I run it:
+  rows      Fixed Voice Q only, not all queues
+  window    12 Dec 00:00-23:59, Cairo time
+  measure   answered within 20s / offered, inbound only
+  output    one number per queue, hourly table in the same sheet</code></pre>
+
+        <p>Then one question under it: is this the number you need? A yes is the go-ahead. A correction is usually one line, and it is the cheapest line in the whole job.</p>
+        <p>I keep it in writing for a second reason. The same request comes back in three weeks, from someone else, and the answer has to match. A scope in a message is the definition. A scope in someone's head is a coin flip.</p>
+
+        <h2>When they cannot answer</h2>
+        <p>Sometimes the reply is "I don't know, you're the analyst". That is not obstruction. The stakeholder is often looking at a number on a dashboard and wants to know why it moved. They will recognise the right scope when they see the result, and they cannot specify it in advance.</p>
+        <p>So give them something to react to. Run the small version on the most likely reading, show the number with the scope written next to it, and let them correct it. A one-line correction on a finished number is faster for both of you than a meeting about definitions.</p>
+        <p>The order to avoid is the reverse: build the big version on an assumed scope, then find out the assumption was wrong after the breakdowns, the charts and the commentary are done.</p>
+
+        <p>The same four questions work on any ad-hoc request, not only SL. "How many customers churned last month" needs the population (which service group), the window (exit date or the date the cancellation was requested), the definition (a cancelled service or a cancelled customer) and the output (one total or a split by reason). The metric changes, the shape of the ambiguity does not.</p>
+        <p>The query is the cheap part. The scope is a decision that belongs to the person who asked, and the only way to get it wrong is to make it silently.</p>
+
+      </div>
+
+      <div class="share">
+        <p class="share-label" id="share-label">Share</p>
+        <ul class="share-list" aria-labelledby="share-label">
+          <li>
+            <a class="share-link share-icon" href="https://x.com/intent/post?text=%D8%A3%D8%BA%D9%84%D8%A8%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%80%20Ad-hoc%20%D9%85%D9%86%20%D8%A7%D9%84%D9%80%20Stakeholders%20%D9%85%D8%B4%20%D9%88%D8%A7%D8%B6%D8%AD%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9.%20%D8%AD%D8%AF%D8%AF%20%D8%A7%D9%84%D9%80%20scope%20%D8%A8%D8%AA%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AA%D8%A7%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%3A%20%D8%A3%D9%86%D9%87%D9%8A%20Queues%D8%8C%20%D8%A3%D9%86%D9%87%D9%8A%20%D9%81%D8%AA%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A3%D9%86%D9%87%D9%8A%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%20%D9%84%D9%84%D9%80%20SL%D8%8C%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%AA%D8%A8%D8%AF%D8%A3.&amp;url=https%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-19-ad-hoc-request-data-scope.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-19-ad-hoc-request-data-scope.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.02h4.56V23H.22zM8.34 8.02h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V23h-4.56v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23H8.34z"/></svg>
+              <span aria-hidden="true">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="share-link" href="https://wa.me/?text=%D8%A3%D8%BA%D9%84%D8%A8%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%80%20Ad-hoc%20%D9%85%D9%86%20%D8%A7%D9%84%D9%80%20Stakeholders%20%D9%85%D8%B4%20%D9%88%D8%A7%D8%B6%D8%AD%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9.%20%D8%AD%D8%AF%D8%AF%20%D8%A7%D9%84%D9%80%20scope%20%D8%A8%D8%AA%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AA%D8%A7%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%3A%20%D8%A3%D9%86%D9%87%D9%8A%20Queues%D8%8C%20%D8%A3%D9%86%D9%87%D9%8A%20%D9%81%D8%AA%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A3%D9%86%D9%87%D9%8A%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%20%D9%84%D9%84%D9%80%20SL%D8%8C%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%AA%D8%A8%D8%AF%D8%A3.%0Ahttps%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-19-ad-hoc-request-data-scope.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span aria-hidden="true">WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="share-link share-copy" data-copy-url="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-19-ad-hoc-request-data-scope.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="share-copy-label">Copy link</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <a class="back" href="../index.html"><span aria-hidden="true">&#8592;</span> All posts</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>Written by Hazem Yahea.</span>
+    <span><a href="../index.html">More posts</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.share-copy');
+  if (!btn) return;
+  var label = btn.querySelector('.share-copy-label');
+  var url = btn.getAttribute('data-copy-url');
+  var original = label.textContent;
+  var timer;
+
+  function flash() {
+    label.textContent = 'Copied';
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      label.textContent = original;
+      btn.classList.remove('is-copied');
+    }, 2200);
+  }
+
+  function legacyCopy() {
+    var field = document.createElement('textarea');
+    field.value = url;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(field);
+    return ok;
+  }
+
+  function showField() {
+    var field = document.getElementById('share-copy-field');
+    if (!field) {
+      field = document.createElement('input');
+      field.type = 'text';
+      field.id = 'share-copy-field';
+      field.readOnly = true;
+      field.value = url;
+      field.className = 'share-fallback';
+      field.setAttribute('aria-label', 'Post link');
+      btn.closest('.share').appendChild(field);
+    }
+    field.focus();
+    field.select();
+  }
+
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(flash, function () {
+        if (legacyCopy()) { flash(); } else { showField(); }
+      });
+    } else if (legacyCopy()) {
+      flash();
+    } else {
+      showField();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
