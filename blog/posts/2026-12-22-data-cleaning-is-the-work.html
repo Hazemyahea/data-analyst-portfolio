@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The chart is the smallest part of the job — Hazem Yahea</title>
+<meta name="description" content="Why most of a data analysis goes into the rows that never appear in the chart, and how to check that they survived.">
+<link rel="canonical" href="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-22-data-cleaning-is-the-work.html">
+<meta property="og:site_name" content="Hazem Yahea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The chart is the smallest part of the job">
+<meta property="og:description" content="Why most of a data analysis goes into the rows that never appear in the chart, and how to check that they survived.">
+<meta property="og:url" content="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-22-data-cleaning-is-the-work.html">
+<meta property="og:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-2026-12-22-data-cleaning-is-the-work.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Share card: The chart is the smallest part of the job, by Hazem Yahea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The chart is the smallest part of the job">
+<meta name="twitter:description" content="Why most of a data analysis goes into the rows that never appear in the chart, and how to check that they survived.">
+<meta name="twitter:image" content="https://hazemyahea.github.io/data-analyst-portfolio/assets/og-post-2026-12-22-data-cleaning-is-the-work.png">
+<meta name="twitter:image:alt" content="Share card: The chart is the smallest part of the job, by Hazem Yahea">
+<meta property="article:published_time" content="2026-12-22T11:45:00+02:00">
+<meta property="article:author" content="Hazem Yahea">
+<meta name="theme-color" content="#faf8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>Hazem Yahea</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#about" class="hide-sm">About</a>
+      <a href="../index.html">Blog</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap narrow">
+    <article class="article">
+      <header class="article-head">
+        <p class="date">22 Dec 2026</p>
+        <h1>The chart is the smallest part of the job</h1>
+        <p class="lede">Why most of a data analysis goes into the rows that never appear in the chart, and how to check that they survived.</p>
+      </header>
+
+      <div class="article-body">
+        <p>A finished chart looks like the work. It is the last part of it, and the only part anyone sees.</p>
+        <p>The chart itself takes minutes once the numbers are ready. What takes the rest of the day is deciding which rows are allowed into it. Nobody watches that part, so from the outside the job looks smaller than it is, and the request sounds like "just put it in a chart".</p>
+        <p>The iceberg is not only a picture of effort. Above the waterline there is a clean bar chart, one number per queue. Below it there is a raw export: rows duplicated because the file was appended twice, dates stored as text in two different formats, a queue named one way in the call export and another way in the mapping table, and a lookup with no entry for a slice of the rows. The chart is drawn from whatever survived all of that.</p>
+
+        <figure class="is-wide">
+          <img src="../../assets/data-cleaning-iceberg.webp" width="1080" height="1080" alt="An iceberg at night. Above the waterline, a small glowing dashboard with a bar chart and a trend line. Below it, a much larger mass of broken spreadsheets: cracked tables, stacked duplicate rows, tangled lines, warning triangles, crosses and question marks.">
+          <figcaption><span class="tag">Fig 1</span>The visible part is a chart. The part that decides whether the number in it is right is everything below the waterline.</figcaption>
+        </figure>
+
+        <h2>What cleaning actually means</h2>
+        <p>It is not one skill, and it is not formatting. On a normal export it is a set of specific repairs:</p>
+        <ul>
+          <li><strong>Keys that almost match.</strong> The same queue is "Fixed Voice" in the call export and "Fixed voice " in the mapping table, with a lower-case v and a space on the end. A join on those two strings matches one of them and misses the other.</li>
+          <li><strong>Dates stored as text.</strong> One column arrives as 03/12/2026, another as 2026-12-03, both typed as text, so month grouping and sorting quietly follow alphabetical order.</li>
+          <li><strong>Duplicate rows.</strong> The same day appended twice, because the export was run again after a correction. Every total is now double, and every total still looks plausible.</li>
+          <li><strong>Numbers stored as text.</strong> A figure with a space for a thousands separator imports as text, and SUM returns zero or ignores the column entirely.</li>
+          <li><strong>Blanks that mean something.</strong> A category is empty for some rows because the lookup table has no entry for them. Those rows are not wrong, they are unclassified, and they disappear from every group-by.</li>
+          <li><strong>A missing period.</strong> A month with no rows at all. Nothing errors. The chart just draws a line between two months that are not next to each other.</li>
+        </ul>
+        <p>None of these announce themselves. A file that fails to open costs five minutes. A file that loads cleanly and is wrong costs the report, and it does it quietly.</p>
+
+        <h2>The join that does not fail</h2>
+        <p>A LEFT JOIN is where most of this happens. Rows on the left that find no match are not dropped: they come through with empty columns on the right. The query runs, the row count is unchanged, the refresh succeeds. What changed is the grouping. Every unmatched row now sits under a blank category, or falls out of a filter that was written for the rows that matched.</p>
+        <p>Nothing in the report says so. The number at the top is a number about the rows that matched, not about the rows that were asked for.</p>
+
+        <figure>
+          <svg class="fig-svg" viewBox="0 0 360 400" role="img" aria-labelledby="fig-rows-t" xmlns="http://www.w3.org/2000/svg">
+            <title id="fig-rows-t">Row counts at four steps of one report: 4,820 rows in the raw export, 4,610 after removing duplicates, 4,610 after the join, and 3,410 in the chart. The dedupe removes rows on purpose; the join removes none and still costs 1,200 rows their category, so they leave the chart without any error.</title>
+            <rect x="0.5" y="0.5" width="359" height="399" rx="14" fill="#fffdfa" stroke="#e7e2d8"/>
+
+            <text x="26" y="32" font-size="10" fill="#6b716e" class="mono" style="letter-spacing:1.4px">ROWS AT EACH STEP</text>
+
+            <text x="44" y="62" font-size="9.5" fill="#6b716e" class="mono" style="letter-spacing:1.2px">RAW EXPORT</text>
+            <rect x="44" y="70" width="240" height="24" rx="6" fill="#d7e4dd" stroke="#b9cdc5" stroke-width="1"/>
+            <text x="292" y="87" font-size="14" font-weight="600" fill="#14181a">4,820</text>
+
+            <text x="44" y="124" font-size="9.5" fill="#6b716e" class="mono" style="letter-spacing:1.2px">AFTER THE DEDUPE</text>
+            <rect x="44" y="132" width="230" height="24" rx="6" fill="#d7e4dd" stroke="#b9cdc5" stroke-width="1"/>
+            <text x="292" y="149" font-size="14" font-weight="600" fill="#14181a">4,610</text>
+
+            <text x="44" y="186" font-size="9.5" fill="#6b716e" class="mono" style="letter-spacing:1.2px">AFTER THE JOIN</text>
+            <rect x="44" y="194" width="230" height="24" rx="6" fill="#d7e4dd" stroke="#b9cdc5" stroke-width="1"/>
+            <rect x="44" y="194" width="170" height="24" rx="6" fill="#2f6f61"/>
+            <text x="292" y="211" font-size="14" font-weight="600" fill="#14181a">4,610</text>
+
+            <text x="44" y="248" font-size="9.5" fill="#6b716e" class="mono" style="letter-spacing:1.2px">IN THE CHART</text>
+            <rect x="44" y="256" width="170" height="24" rx="6" fill="#2f6f61"/>
+            <text x="292" y="273" font-size="14" font-weight="600" fill="#23574b">3,410</text>
+
+            <line x1="26" y1="294" x2="334" y2="294" stroke="#eee9df" stroke-width="1"/>
+
+            <text x="26" y="318" font-size="12.5" fill="#39403f">The join did not error.</text>
+            <text x="26" y="338" font-size="12.5" fill="#39403f">1,200 rows kept a blank category and</text>
+            <text x="26" y="356" font-size="12.5" fill="#39403f">left the chart with no message.</text>
+            <text x="26" y="384" font-size="10" fill="#2f6f61" class="mono">the count check is what catches it</text>
+          </svg>
+          <figcaption><span class="tag">Fig 2</span>Every step is a row count. The dedupe removes rows on purpose. The join removes none, and still takes 1,200 rows out of the chart by giving them a blank category.</figcaption>
+        </figure>
+
+        <h2>The checks that catch it</h2>
+        <p>Cleaning is not finished when the table looks tidy. It is finished when I can show that the rows survived. Three checks cover most of it, and all three are cheap:</p>
+        <ol>
+          <li><strong>A row count at every step.</strong> Raw rows, rows after the dedupe, rows after the join, rows in the chart. Any step that changes the count has to say why it did.</li>
+          <li><strong>One total reconciled against the source.</strong> The offered calls in the raw export and the offered calls in the model are the same number, or the difference is a filter I can name.</li>
+          <li><strong>Keep the rejects.</strong> Unmatched rows go into a second query instead of disappearing. An anti-join is one step, and it answers "what did I lose" before someone else asks.</li>
+        </ol>
+        <p>The raw file stays untouched, and every change lives in the transformation steps where it can be read later. When a number is questioned three weeks on, the answer is a list of steps, not a memory of what I did that day.</p>
+
+        <h2>Why it takes longer than the chart</h2>
+        <p>Most of the hours go here, and it is the part that cannot be shown in a status update. A bar chart is visible progress. A corrected join key is not: the two hours spent on it look like nothing happened, until a total does not reconcile and it is the only thing that saves the report.</p>
+
+        <p style="color:#a5321f;font-weight:700">The row counts in Fig 2 are made up for this example. They do not come from any company's data.</p>
+
+        <p>There is a second reason to spend the time. Every later question is asked against this table: why the number moved, which queue is worse, whether last month was better. If the rows are wrong, every answer is wrong in the same direction, and each one takes its own investigation to notice.</p>
+        <p>The chart is the part the reader judges, and it is the one part that cannot tell you it is built on the wrong rows. Build it last, and only after the count at the bottom of the funnel agrees with the count at the top.</p>
+
+      </div>
+
+      <div class="share">
+        <p class="share-label" id="share-label">Share</p>
+        <ul class="share-list" aria-labelledby="share-label">
+          <li>
+            <a class="share-link share-icon" href="https://x.com/intent/post?text=The%20chart%20is%20the%20smallest%20part%20of%20the%20job&url=https%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-22-data-cleaning-is-the-work.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-22-data-cleaning-is-the-work.html" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.02h4.56V23H.22zM8.34 8.02h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V23h-4.56v-6.36c0-1.52-.03-3.47-2.11-3.47-2.12 0-2.44 1.65-2.44 3.36V23H8.34z"/></svg>
+              <span aria-hidden="true">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="share-link" href="https://wa.me/?text=The%20chart%20is%20the%20smallest%20part%20of%20the%20job%0Ahttps%3A%2F%2Fhazemyahea.github.io%2Fdata-analyst-portfolio%2Fblog%2Fposts%2F2026-12-22-data-cleaning-is-the-work.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span aria-hidden="true">WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="share-link share-copy" data-copy-url="https://hazemyahea.github.io/data-analyst-portfolio/blog/posts/2026-12-22-data-cleaning-is-the-work.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="share-copy-label">Copy link</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <a class="back" href="../index.html"><span aria-hidden="true">&#8592;</span> All posts</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>Written by Hazem Yahea.</span>
+    <span><a href="../index.html">More posts</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.share-copy');
+  if (!btn) return;
+  var label = btn.querySelector('.share-copy-label');
+  var url = btn.getAttribute('data-copy-url');
+  var original = label.textContent;
+  var timer;
+
+  function flash() {
+    label.textContent = 'Copied';
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      label.textContent = original;
+      btn.classList.remove('is-copied');
+    }, 2200);
+  }
+
+  function legacyCopy() {
+    var field = document.createElement('textarea');
+    field.value = url;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(field);
+    return ok;
+  }
+
+  function showField() {
+    var field = document.getElementById('share-copy-field');
+    if (!field) {
+      field = document.createElement('input');
+      field.type = 'text';
+      field.id = 'share-copy-field';
+      field.readOnly = true;
+      field.value = url;
+      field.className = 'share-fallback';
+      field.setAttribute('aria-label', 'Post link');
+      btn.closest('.share').appendChild(field);
+    }
+    field.focus();
+    field.select();
+  }
+
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(flash, function () {
+        if (legacyCopy()) { flash(); } else { showField(); }
+      });
+    } else if (legacyCopy()) {
+      flash();
+    } else {
+      showField();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
